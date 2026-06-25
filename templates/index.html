@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>💕 Our Eternal Love Story</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700;900&family=Dancing+Script:wght@400;700&family=Parisienne&family=Sacramento&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ===== CINEMATIC OVERLAY ===== -->
+    <div class="cinematic-overlay"></div>
+    <div class="vignette-overlay"></div>
+
+    <!-- ===== SPARKLE PARTICLES ===== -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ===== FLOATING HEARTS ===== -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ===== SHOOTING STARS ===== -->
+    <div class="shooting-stars" id="shootingStars"></div>
+
+    <!-- ===== GLOWING RING ===== -->
+    <div class="glowing-ring"></div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+        <div class="card">
+            <!-- ===== MUSIC PLAYER ===== -->
+            {% if music_url %}
+            <div class="music-player">
+                <audio id="bgMusic" loop>
+                    <source src="{{ music_url }}" type="audio/mpeg">
+                </audio>
+                <button onclick="toggleMusic()" class="music-toggle" id="musicBtn">
+                    <span class="music-icon">🔊</span>
+                    <span class="music-pulse"></span>
+                    <span class="music-ring"></span>
+                </button>
+                <span class="music-label">🎵 Now Playing</span>
+                <div class="music-wave">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- ===== HEADER ===== -->
+            <div class="header">
+                <div class="header-glow"></div>
+                <div class="header-aurora"></div>
+                <div class="header-decoration">
+                    <span class="deco-heart">💕</span>
+                    <span class="deco-line"></span>
+                    <span class="deco-heart">❤️</span>
+                    <span class="deco-line"></span>
+                    <span class="deco-heart">💕</span>
+                </div>
+                <h1 class="main-title">Our Eternal Love</h1>
+                <p class="subtitle">A timeless journey of love, laughter, and forever</p>
+                <div class="header-decoration">
+                    <span class="deco-heart">💕</span>
+                    <span class="deco-line"></span>
+                    <span class="deco-heart">❤️</span>
+                    <span class="deco-line"></span>
+                    <span class="deco-heart">💕</span>
+                </div>
+                <div class="header-sparkles">✦ ✦ ✦ ✦ ✦</div>
+            </div>
+
+            <!-- ===== STATUS ===== -->
+            {% if message %}
+            <div class="status-message">
+                <span class="status-icon">✨</span>
+                {{ message }}
+                <span class="status-icon">✨</span>
+            </div>
+            {% endif %}
+
+            <!-- ===== GREETING CARD ===== -->
+            {% if monthsary_data %}
+            <div class="greeting-card">
+                <div class="greeting-glow"></div>
+                <div class="greeting-header">
+                    <div class="heart-burst">
+                        <span>❤️</span>
+                        <span class="burst-ring"></span>
+                        <span class="burst-ring-2"></span>
+                    </div>
+                    
+                    <!-- ===== ROMANTIC TITLE ===== -->
+                    <h2 class="greeting-title">{{ love_title|default('Our Love Story') }}</h2>
+                    
+                    <div class="greeting-subtitle">
+                        {{ monthsary_data.months }} Beautiful Months Together 💕
+                    </div>
+                    
+                    <div class="sparkles">✦ ✦ ✦</div>
+                    <div class="rainbow-text">Every moment with you is a Treasure ✨</div>
+                </div>
+                
+                <!-- ===== SLIDESHOW ===== -->
+                {% if photos and photos|length > 0 %}
+                <div class="slideshow-container">
+                    <div class="slideshow-wrapper">
+                        <div class="slideshow">
+                            {% for photo in photos %}
+                            <div class="slide">
+                                <img src="{{ photo }}" alt="Memory {{ loop.index }}" class="slide-image" loading="lazy">
+                                <div class="slide-overlay">
+                                    <div class="slide-gradient"></div>
+                                    <div class="slide-caption">
+                                        <span class="caption-heart">💖</span>
+                                        Beautiful Memory #{{ loop.index }}
+                                        <span class="caption-heart">💖</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <button class="slide-btn prev" onclick="changeSlide(-1)">
+                        <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
+                    </button>
+                    <button class="slide-btn next" onclick="changeSlide(1)">
+                        <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg>
+                    </button>
+                    
+                    <div class="dots-container">
+                        {% for photo in photos %}
+                        <span class="dot" onclick="currentSlide({{ loop.index0 }})"></span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="slide-timer">
+                        <span class="play-icon">▶</span> Reliving our beautiful moments
+                        <span class="timer-progress"><span class="progress-bar"></span></span>
+                        <span class="slide-counter">{{ photos|length }} memories</span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-photos">
+                    <div class="empty-icon">📸</div>
+                    <h3>No Memories Yet</h3>
+                    <p>Upload your beautiful moments below</p>
+                    <div class="empty-hearts">❤️ 💕 ❤️</div>
+                </div>
+                {% endif %}
+                
+                <!-- ===== LOVE LETTER ===== -->
+                {% if love_message %}
+                <div class="love-letter">
+                    <div class="letter-seal">💌</div>
+                    <div class="letter-content">
+                        <div class="letter-quote">❝</div>
+                        <p class="love-message">{{ love_message }}</p>
+                        <div class="letter-quote-end">❞</div>
+                        <div class="letter-signature">Forever yours, ❤️</div>
+                    </div>
+                    <div class="letter-decoration">~ * ~ * ~</div>
+                </div>
+                {% endif %}
+                
+                <!-- ===== DETAILS ===== -->
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <span class="detail-icon">📅</span>
+                        <span class="detail-label">Together Since</span>
+                        <span class="detail-value">{{ monthsary_data.start_date }}</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-icon">📆</span>
+                        <span class="detail-label">Months Together</span>
+                        <span class="detail-value">{{ monthsary_data.months }} months</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-icon">⏰</span>
+                        <span class="detail-label">Total Days</span>
+                        <span class="detail-value">{{ monthsary_data.total_days }} days</span>
+                    </div>
+                    {% if monthsary_data.days_until is not none and monthsary_data.days_until > 0 %}
+                    <div class="detail-card highlight-card">
+                        <span class="detail-icon">⏳</span>
+                        <span class="detail-label">Next Celebration</span>
+                        <span class="detail-value">In {{ monthsary_data.days_until }} days</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <!-- ===== WELCOME ===== -->
+            <div class="welcome-card">
+                <div class="welcome-glow"></div>
+                <div class="welcome-icon">💕</div>
+                <h2>Welcome to Our Love Story</h2>
+                <p>Select your anniversary date below to start celebrating your beautiful journey together</p>
+                <div class="welcome-hearts">❤️ 💕 ❤️ 💕 ❤️</div>
+                <div class="welcome-rainbow">✨ Every love story is beautiful, but ours is my favorite ✨</div>
+            </div>
+            {% endif %}
+
+            <!-- ===== DATE PICKER ===== -->
+            <div class="section date-picker">
+                <h3>📅 Our Anniversary</h3>
+                <form method="POST">
+                    <div class="form-group">
+                        <input type="date" name="start_date" value="{{ today }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">💖</span> Celebrate Our Love
+                    </button>
+                </form>
+            </div>
+
+            <!-- ===== LOVE MESSAGE ===== -->
+            <div class="section message-input-section">
+                <h3>💌 Write Your Heart</h3>
+                <form method="POST">
+                    <div class="form-group">
+                        <textarea name="love_message" rows="4" placeholder="Write a special message for your love... 💕" class="message-input">{{ love_message }}</textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span> characters
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-message">
+                        <span class="btn-icon">💕</span> Save Love Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- ===== MUSIC UPLOAD ===== -->
+            <div class="section upload-card music-upload">
+                <div class="upload-header">
+                    <span class="upload-big-icon">🎵</span>
+                    <h3>Upload Background Music</h3>
+                </div>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="music-upload" class="upload-label">
+                            <span class="upload-icon">🎵</span> Choose a music file
+                        </label>
+                        <input type="file" id="music-upload" name="music" accept="audio/*" required>
+                        <div class="file-types">Supported: MP3, WAV, OGG, M4A</div>
+                    </div>
+                    <button type="submit" class="btn btn-upload-music">
+                        <span class="btn-icon">🎵</span> Upload Music
+                    </button>
+                </form>
+                {% if music_url %}
+                <div class="success-badge music-success">
+                    <span class="success-icon">✅</span> Music uploaded! Click 🔊 to toggle
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- ===== PHOTO UPLOAD ===== -->
+            <div class="section upload-card photo-upload">
+                <div class="upload-header">
+                    <span class="upload-big-icon">📸</span>
+                    <h3>Upload Your Memories</h3>
+                </div>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="photos-upload" class="upload-label">
+                            <span class="upload-icon">📸</span> Select multiple photos
+                        </label>
+                        <input type="file" id="photos-upload" name="photos" accept="image/*" multiple required>
+                        <div class="file-types">Hold Ctrl/Cmd to select multiple</div>
+                    </div>
+                    <button type="submit" class="btn btn-upload-photos">
+                        <span class="btn-icon">📤</span> Upload Photos
+                    </button>
+                </form>
+                {% if photos and photos|length > 0 %}
+                <div class="photo-count">
+                    <span class="count-icon">📷</span> {{ photos|length }} memory(ies) in slideshow
+                </div>
+                <div class="button-group">
+                    <button onclick="clearPhotos()" class="btn btn-clear-photos">
+                        <span class="btn-icon">🗑️</span> Clear All Photos
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- ===== RESET ===== -->
+            <div class="section">
+                <button onclick="resetData()" class="btn btn-danger">
+                    <span class="btn-icon">🔄</span> Reset All Data
+                </button>
+            </div>
+
+            <!-- ===== FOOTER ===== -->
+            <div class="footer">
+                <div class="footer-hearts">💕 ❤️ 💕 ❤️ 💕</div>
+                <p class="footer-text">Made with endless love for my special someone</p>
+                <p class="footer-version">✨ Our Eternal Love Story • Masterpiece Edition ✨</p>
+                <div class="footer-sparkles">✦ ✦ ✦ ✦ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== PARTICLE SYSTEM =====
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const maxParticles = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 4 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.8;
+                this.speedY = (Math.random() - 0.5) * 0.8;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.03;
+                this.symbol = ['✦', '✧', '❤', '✦', '✧', '★', '✧'][Math.floor(Math.random() * 7)];
+                this.colors = ['#ff6b81', '#f093fb', '#ff9a9e', '#f5576c', '#ffecd2', '#ffd93d', '#6bcb77', '#4d96ff'];
+                this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+                this.glowSize = Math.random() * 20 + 5;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+
+                if (this.x > canvas.width + 20) this.x = -20;
+                if (this.x < -20) this.x = canvas.width + 20;
+                if (this.y > canvas.height + 20) this.y = -20;
+                if (this.y < -20) this.y = canvas.height + 20;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.glowSize);
+                gradient.addColorStop(0, this.color + '40');
+                gradient.addColorStop(1, this.color + '00');
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.glowSize, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.font = `${this.size * 7}px serif`;
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 15;
+                ctx.fillText(this.symbol, 0, 0);
+                ctx.shadowBlur = 0;
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < maxParticles; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== SHOOTING STARS =====
+        function createShootingStars() {
+            const container = document.getElementById('shootingStars');
+            for (let i = 0; i < 3; i++) {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.top = Math.random() * 50 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = (Math.random() * 10) + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(star);
+            }
+        }
+        createShootingStars();
+
+        // ===== FLOATING HEARTS =====
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '❤️', '💕', '💖'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('span');
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 25 + 15) + 's';
+                heart.style.animationDelay = (Math.random() * 15) + 's';
+                heart.style.opacity = Math.random() * 0.15 + 0.03;
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // ===== CHARACTER COUNTER =====
+        const messageInput = document.getElementById('love_message');
+        const charCount = document.getElementById('charCount');
+        if (messageInput && charCount) {
+            charCount.textContent = messageInput.value.length;
+            messageInput.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+                charCount.style.color = this.value.length > 400 ? '#ff6b6b' : 'rgba(255,255,255,0.3)';
+            });
+        }
+
+        // ===== SLIDESHOW =====
+        let slideIndex = 0;
+        let slideInterval;
+
+        function showSlide(n) {
+            const slides = document.getElementsByClassName("slide");
+            const dots = document.getElementsByClassName("dot");
+            if (slides.length === 0) return;
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+                slides[i].style.opacity = "0";
+                slides[i].style.transform = "scale(0.95)";
+            }
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex].style.display = "block";
+            setTimeout(() => {
+                slides[slideIndex].style.opacity = "1";
+                slides[slideIndex].style.transform = "scale(1)";
+            }, 50);
+            
+            if (dots[slideIndex]) {
+                dots[slideIndex].className += " active";
+            }
+        }
+
+        function changeSlide(n) {
+            clearInterval(slideInterval);
+            slideIndex += n;
+            showSlide(slideIndex);
+            startAutoPlay();
+        }
+
+        function currentSlide(n) {
+            clearInterval(slideInterval);
+            slideIndex = n;
+            showSlide(slideIndex);
+            startAutoPlay();
+        }
+
+        function startAutoPlay() {
+            const slides = document.getElementsByClassName("slide");
+            if (slides.length === 0) return;
+            slideInterval = setInterval(() => {
+                slideIndex++;
+                if (slideIndex >= slides.length) slideIndex = 0;
+                showSlide(slideIndex);
+            }, 4000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.getElementsByClassName("slide");
+            if (slides.length > 0) {
+                showSlide(0);
+                startAutoPlay();
+            }
+        });
+
+        // ===== MUSIC TOGGLE =====
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            const wave = document.querySelector('.music-wave');
+            
+            if (audio.paused) {
+                audio.play()
+                    .then(() => {
+                        btn.innerHTML = '<span class="music-icon">🔊</span><span class="music-pulse"></span><span class="music-ring"></span>';
+                        btn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+                        btn.style.borderColor = '#4CAF50';
+                        btn.style.boxShadow = '0 0 40px rgba(76, 175, 80, 0.5)';
+                        if (wave) wave.style.opacity = '1';
+                    })
+                    .catch(() => {
+                        btn.innerHTML = '<span class="music-icon">🔇</span>';
+                        btn.style.background = 'linear-gradient(135deg, #ff4444, #cc0000)';
+                        btn.style.borderColor = '#ff4444';
+                        btn.style.boxShadow = '0 0 40px rgba(255, 68, 68, 0.4)';
+                        if (wave) wave.style.opacity = '0.3';
+                    });
+            } else {
+                audio.pause();
+                btn.innerHTML = '<span class="music-icon">🔇</span>';
+                btn.style.background = 'linear-gradient(135deg, #ff4444, #cc0000)';
+                btn.style.borderColor = '#ff4444';
+                btn.style.boxShadow = '0 0 40px rgba(255, 68, 68, 0.4)';
+                if (wave) wave.style.opacity = '0.3';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            const wave = document.querySelector('.music-wave');
+            if (audio) {
+                audio.play()
+                    .then(() => {
+                        if (btn) {
+                            btn.innerHTML = '<span class="music-icon">🔊</span><span class="music-pulse"></span><span class="music-ring"></span>';
+                            btn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+                            btn.style.borderColor = '#4CAF50';
+                            btn.style.boxShadow = '0 0 40px rgba(76, 175, 80, 0.5)';
+                        }
+                        if (wave) wave.style.opacity = '1';
+                    })
+                    .catch(() => {
+                        if (btn) {
+                            btn.innerHTML = '<span class="music-icon">🔇</span>';
+                            btn.style.background = 'linear-gradient(135deg, #ff4444, #cc0000)';
+                            btn.style.borderColor = '#ff4444';
+                            btn.style.boxShadow = '0 0 40px rgba(255, 68, 68, 0.4)';
+                        }
+                        if (wave) wave.style.opacity = '0.3';
+                    });
+            }
+        });
+
+        // ===== AUTO-SUBMIT DATE =====
+        document.querySelector('input[name="start_date"]').addEventListener('change', function() {
+            this.closest('form').submit();
+        });
+
+        // ===== CLEAR PHOTOS =====
+        function clearPhotos() {
+            if (confirm('⚠️ Clear all photos?')) {
+                fetch('/clear_photos', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(d => { if (d.success) location.reload(); });
+            }
+        }
+
+        // ===== RESET DATA =====
+        function resetData() {
+            if (confirm('⚠️ Reset all data? This cannot be undone!')) {
+                fetch('/reset', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(d => { if (d.success) location.reload(); });
+            }
+        }
+
+        // ===== FILE INPUT LABELS =====
+        document.getElementById('photos-upload').addEventListener('change', function() {
+            const label = this.previousElementSibling;
+            const count = this.files.length;
+            label.innerHTML = count > 0 ? 
+                '<span class="upload-icon">📸</span> ' + count + ' photo(s) selected' :
+                '<span class="upload-icon">📸</span> Select multiple photos';
+        });
+
+        document.getElementById('music-upload').addEventListener('change', function() {
+            const label = this.previousElementSibling;
+            if (this.files && this.files[0]) {
+                label.innerHTML = '<span class="upload-icon">🎵</span> ' + this.files[0].name;
+            }
+        });
+
+        // ===== KEYBOARD CONTROLS =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === ' ' && document.getElementById('bgMusic')) {
+                e.preventDefault();
+                toggleMusic();
+            }
+        });
+    </script>
+</body>
+</html>
