@@ -13,7 +13,6 @@ app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
 ALLOWED_MUSIC_EXTENSIONS = {'mp3', 'wav', 'ogg', 'm4a'}
 
-# Create folders
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 os.makedirs(app.config['MUSIC_FOLDER'], exist_ok=True)
 
@@ -53,8 +52,8 @@ def calculate_monthsary(start_date):
     }
 
 def get_love_message(months):
-    """Returns a romantic message based on months together"""
     messages = [
+        "The beginning of our forever",
         "Love at first sight, forever in my heart",
         "Our beautiful love story begins",
         "A journey of love and laughter",
@@ -74,7 +73,7 @@ def get_love_message(months):
     if months <= len(messages):
         return messages[months - 1]
     else:
-        return "Forever and Always"
+        return "Forever and always"
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
@@ -85,7 +84,6 @@ def index():
     music_url = None
     love_title = ""
     
-    # Load saved data
     saved_data = load_saved_data()
     if saved_data:
         photos = saved_data.get('photos', [])
@@ -93,7 +91,6 @@ def index():
         music_url = saved_data.get('music_url')
     
     if request.method == 'POST':
-        # Handle date
         if 'start_date' in request.form:
             start_date_str = request.form.get('start_date')
             if start_date_str:
@@ -106,7 +103,6 @@ def index():
                 except Exception as e:
                     message = f"Error: {str(e)}"
         
-        # Handle love message
         if 'love_message' in request.form:
             love_message = request.form.get('love_message', '').strip()
             if love_message:
@@ -115,7 +111,6 @@ def index():
                 saved_data = load_saved_data()
                 love_message = saved_data.get('love_message', '')
         
-        # Handle photo uploads
         if 'photos' in request.files:
             files = request.files.getlist('photos')
             uploaded_count = 0
@@ -143,7 +138,6 @@ def index():
             else:
                 message = "❌ No valid photos uploaded."
         
-        # Handle music upload
         if 'music' in request.files:
             file = request.files['music']
             if file and file.filename != '':
@@ -161,7 +155,6 @@ def index():
             else:
                 message = "❌ No file selected"
     
-    # Load saved date
     saved_date = load_saved_data().get('start_date')
     if saved_date and not monthsary_data:
         try:
